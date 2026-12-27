@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Password maker</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Password maker</h1>
+  <p class="lead">Made in your browser with secure random numbers. Nothing is sent or saved.</p>
+  <p class="big" id="pw" style="font-family:var(--mono);font-size:clamp(1.1rem,5vw,1.6rem);word-break:break-all" aria-live="polite"></p>
+  <p id="strength" class="status"></p>
+  <div class="row">
+    <button type="button" class="primary" id="gen">New password</button>
+    <button type="button" id="copy">Copy</button>
+  </div>
+  <label for="len">Length: <output id="lenOut">20</output></label>
+  <input id="len" type="range" min="8" max="64" value="20">
+  <fieldset>
+    <legend>Include</legend>
+    <label class="row"><input type="checkbox" id="lower" checked style="width:auto;min-height:auto"> Lowercase letters</label>
+    <label class="row"><input type="checkbox" id="upper" checked style="width:auto;min-height:auto"> Uppercase letters</label>
+    <label class="row"><input type="checkbox" id="digits" checked style="width:auto;min-height:auto"> Numbers</label>
+    <label class="row"><input type="checkbox" id="symbols" checked style="width:auto;min-height:auto"> Symbols</label>
+    <label class="row"><input type="checkbox" id="clear" style="width:auto;min-height:auto"> Avoid look-alikes (O 0 l 1 I)</label>
+  </fieldset>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
